@@ -15,7 +15,7 @@ app.use(cors());
 const PORT = process.env.PORT || 5000;
 // HOME ROUTE
 app.get('/', (req, res) => {
-  res.send('Welcome to the backend server');
+  res.send('Welcome to the backend server wof');
 });
 // USER ROUTES
 app.use("/api/users", userRoutes);
