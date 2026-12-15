@@ -10,7 +10,12 @@ const productRoutes = require('./route/productRoute');
 const app = express();
 // MIDDLEWARES
 app.use(express.json());
-app.use(cors());
+
+app.use(cors({
+  origin: 'http://localhost:5173',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  credentials: true // Include this if you send cookies or authorization headers
+}));
 
 const PORT = process.env.PORT || 5000;
 // HOME ROUTE
@@ -26,8 +31,8 @@ app.listen(PORT, () => {
 });
 // PRODUCT ROUTES
 app.use("/api/products", productRoutes);
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+// app.listen(PORT, () => {
+  // console.log(`Server is running on port ${PORT}`);
+// });
 // connect to the database
 connectDB();
